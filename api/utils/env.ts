@@ -11,7 +11,8 @@ export const envSchema = z.object({
   CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),
   ADMIN_NAME: z.string().min(1).default('Admin'),
   ADMIN_EMAIL: z.email('ADMIN_EMAIL deve ser um e-mail válido.').default('admin@quizzle.dev'),
-  ADMIN_PASSWORD: z.string().min(8, 'ADMIN_PASSWORD deve ter no mínimo 8 caracteres.'),
+  // Only required by the seed script; the API runs without it (e.g. on Vercel).
+  ADMIN_PASSWORD: z.string().min(8, 'ADMIN_PASSWORD deve ter no mínimo 8 caracteres.').optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

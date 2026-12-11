@@ -39,8 +39,7 @@ quizzle/
 ├── CLAUDE.md                  # regras de negócio, stack e contrato da API (fonte da verdade)
 ├── docs/TASKS.md              # plano de tarefas do projeto
 ├── api/
-│   ├── server.ts              # sobe o servidor (listen)
-│   ├── app.ts                 # buildApp(): plugins, handlers globais e registro de rotas
+│   ├── server.ts              # entrypoint (local e Vercel): importa fastify e chama listen
 │   ├── drizzle.config.ts      # configuração do drizzle-kit
 │   ├── drizzle/               # migrations SQL geradas
 │   ├── db/
@@ -53,11 +52,11 @@ quizzle/
 │   ├── routes/                # um arquivo por recurso (quiz, leads, auth, admin-*)
 │   ├── schemas/               # schemas Zod das requisições (body, query, params)
 │   ├── types/                 # tipos compartilhados (HttpResponse, DTOs públicos)
-│   ├── utils/                 # env, http, jwt, auth-hook, scoring, phone, serializers, csv
+│   ├── utils/                 # app (buildApp), env, http, jwt, auth-hook, scoring, phone, serializers, csv
 │   └── tests/                 # testes Vitest
 └── app/
     └── src/
-        ├── main.tsx           # providers: React Query, router, toaster, tema
+        ├── main.tsx           # providers: React Query, router, toaster
         ├── app/
         │   ├── router.tsx     # rotas da aplicação
         │   └── routes/        # páginas (uma por arquivo; admin/ para o painel)

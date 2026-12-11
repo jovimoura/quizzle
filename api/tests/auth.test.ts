@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { describe, expect, it } from 'vitest';
-import { buildApp } from '../app';
+import { buildApp } from '../utils/app';
 
 // None of these tests reach the database: auth is checked before any query,
 // and the signin body is rejected by validation before any lookup.

@@ -99,8 +99,7 @@ quizzle/
 ├── docs/TASKS.md             # plano de tarefas
 ├── .claude/agents/task-executor.md
 ├── api/
-│   ├── server.ts             # só sobe o app (listen)
-│   ├── app.ts                # buildApp(): registra plugins e rotas
+│   ├── server.ts             # entrypoint (local e Vercel zero-config): importa fastify e chama listen
 │   ├── drizzle.config.ts
 │   ├── drizzle/              # migrations geradas (commitadas)
 │   ├── db/
@@ -112,7 +111,7 @@ quizzle/
 │   ├── routes/               # um arquivo por recurso; cada um exporta `async function xRoutes(app)`
 │   ├── schemas/              # schemas Zod de request (body/query/params)
 │   ├── types/                # tipos TS compartilhados (HttpResponse, DTOs de resposta)
-│   ├── utils/                # env.ts (envSchema), http.ts, jwt.ts, auth-hook.ts, scoring.ts, phone.ts, serializers.ts, csv.ts
+│   ├── utils/                # app.ts (buildApp: plugins e rotas), env.ts (envSchema), http.ts, jwt.ts, auth-hook.ts, scoring.ts, phone.ts, serializers.ts, csv.ts
 │   └── tests/                # *.test.ts (Vitest)
 └── app/
     └── src/
@@ -130,6 +129,7 @@ Não criar pastas fora dessa estrutura sem aprovação.
 
 ### 4.2 Regras do backend
 - **Env**: `api/utils/env.ts` define `export const envSchema = z.object({...})` e `export const env = parse(process.env)` (falha ao subir se inválido). Nenhum `process.env` fora desse arquivo (exceções: `drizzle.config.ts`, `db/migrate.ts`).
+- **Entrypoint (Vercel)**: a Vercel detecta o Fastify pelo primeiro arquivo `app.ts` → `index.ts` → `server.ts` na raiz de `api/`. Só `server.ts` pode existir na raiz (ele importa `fastify` e chama `listen`); `buildApp()` vive em `utils/app.ts`. `ADMIN_PASSWORD` é opcional na API (só o seed exige).
 - **Respostas HTTP** com helpers de `utils/http.ts` (`ok`, `created`, `badRequest`, `unauthorized`, `notFound`, `conflict`, `tooManyRequests`) no padrão do csp-kanban:
   ```ts
   const response = badRequest({ error: 'Dados inválidos.', issues: error.issues });

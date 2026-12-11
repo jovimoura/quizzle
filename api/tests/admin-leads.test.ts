@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildApp } from '../app';
+import { buildApp } from '../utils/app';
 
 // None of these tests reach the database: the authenticate preHandler rejects
 // requests without a valid Bearer token before any query runs.

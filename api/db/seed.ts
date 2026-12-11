@@ -97,6 +97,10 @@ async function seedQuiz(reset: boolean): Promise<void> {
 }
 
 async function seedAdmin(): Promise<void> {
+  if (!env.ADMIN_PASSWORD) {
+    throw new Error('ADMIN_PASSWORD é obrigatória para criar o admin no seed (mín. 8 caracteres).');
+  }
+
   const email = env.ADMIN_EMAIL.trim().toLowerCase();
   const passwordHash = await bcrypt.hash(env.ADMIN_PASSWORD, BCRYPT_ROUNDS);
 

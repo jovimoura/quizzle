@@ -1,14 +1,14 @@
 import cors from '@fastify/cors';
 import rateLimit from '@fastify/rate-limit';
 import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
-import { adminDashboardRoutes } from './routes/admin-dashboard';
-import { adminLeadsRoutes } from './routes/admin-leads';
-import { authRoutes } from './routes/auth';
-import { healthRoutes } from './routes/health';
-import { leadRoutes } from './routes/leads';
-import { quizRoutes } from './routes/quiz';
-import { env } from './utils/env';
-import { notFound } from './utils/http';
+import { adminDashboardRoutes } from '../routes/admin-dashboard';
+import { adminLeadsRoutes } from '../routes/admin-leads';
+import { authRoutes } from '../routes/auth';
+import { healthRoutes } from '../routes/health';
+import { leadRoutes } from '../routes/leads';
+import { quizRoutes } from '../routes/quiz';
+import { env } from './env';
+import { notFound } from './http';
 
 export function buildApp(): FastifyInstance {
   const app = Fastify({
