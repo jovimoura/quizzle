@@ -254,5 +254,5 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 **Depende:** Q01 · **Arquivos:** `README.md`
 Seções: visão geral + prints/GIF (opcional) · stack · arquitetura (árvore de pastas resumida) · como rodar localmente (pré-requisitos, Neon, `.env`, migrate, seed, dev) · variáveis de ambiente (tabela) · credenciais do admin (as do `.env.example`) · endpoints da API · testes (`npm test`) · **decisões técnicas** (pontuação normalizada, snapshot das respostas, pesos não expostos, upsert por e-mail, rate limit, JWT em localStorage vs cookie httpOnly, SPA) · **o que faria com mais tempo** · URL do deploy (se houver). Em português.
 
-### [ ] D02 — Deploy *(opcional, Opus, só com aprovação do usuário)*
+### [x] D02 — Deploy *(opcional, Opus, só com aprovação do usuário)*
 API e app (ex.: Render/Railway para a API, Vercel para o app), `CORS_ORIGIN` e `VITE_API_URL` apontando um para o outro, rodar migrate + seed no banco de produção, URL no README.

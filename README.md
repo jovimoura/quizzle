@@ -226,4 +226,17 @@ Os testes não exigem banco de dados.
 
 ## Deploy
 
-A definir.
+Publicado na Vercel, com dois projetos a partir do mesmo repositório:
+
+| Projeto | URL | Root Directory |
+|---|---|---|
+| App (quiz + admin) | https://quizzleapp.vercel.app | `app` |
+| API | https://quizzle-api.vercel.app | `api` |
+
+- **Admin:** https://quizzleapp.vercel.app/admin/login (credenciais do seed, ver "Acesso ao admin").
+- **API:** a Vercel detecta o Fastify sem configuração e usa `api/server.ts` como entrypoint. Por isso `buildApp()` fica em `utils/app.ts` e nenhum `app.ts`/`index.ts` existe na raiz de `api/`. A função roda com Node ESM puro, então todo import relativo usa extensão `.js` (há um teste que garante isso).
+- **App:** SPA estático; `app/vercel.json` reescreve todas as rotas para `index.html`, para que links diretos como `/quiz` e `/admin/leads` funcionem.
+- **Variáveis na Vercel:**
+  - API: `DATABASE_URL`, `JWT_SECRET` (secret) e `CORS_ORIGIN=https://quizzleapp.vercel.app`. `ADMIN_PASSWORD` não é necessária em runtime, só no seed.
+  - App: `VITE_API_URL=https://quizzle-api.vercel.app` como **Config** (não Secret): variáveis `VITE_` vão para o bundle do navegador e são fixadas no build, então mudar o valor exige redeploy.
+- **Banco:** migrations e seed são aplicados manualmente (`npm run db:migrate && npm run db:seed` em `api/`, com o `.env` apontando para o Neon de produção).
