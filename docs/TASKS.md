@@ -76,7 +76,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 **Aceite:** rodar o seed 2× não duplica nada.
 **Verificação:** `cd api && npm run typecheck` · (Opus, com `.env` do usuário) `npm run db:migrate && npm run db:seed && npm run db:seed`
 
-### [ ] B04 — Regras de pontuação e telefone + testes
+### [x] B04 — Regras de pontuação e telefone + testes
 **Depende:** B01 · **Arquivos:** `api/utils/scoring.ts`, `api/utils/phone.ts`, `api/tests/scoring.test.ts`, `api/tests/phone.test.ts`
 - `scoring.ts`: `RESULT_BANDS` (tabela da seção 2.3, `as const`), `calculateScore({ chosenWeights: number[], maxWeightsPerQuestion: number[] }): number` (regra 2.2), `getBand(score): { key, label, message }`. Funções puras, sem import de `db`.
 - `phone.ts`: `normalizePhone(input): string` (só dígitos), `isValidBrazilianPhone(digits): boolean` (regra 2.4), `formatPhone(digits)` → `(11) 91234-5678` / `(11) 3123-4567`.
