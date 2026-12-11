@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router"
 import { LeadCard } from "@/components/admin/lead-card"
+import { ExportCsvButton } from "@/components/admin/export-csv-button"
 import { LeadDetailSheet } from "@/components/admin/lead-detail-sheet"
 import { LeadsFilters } from "@/components/admin/leads-filters"
 import { PaginationControls } from "@/components/admin/pagination"
@@ -115,8 +116,9 @@ export function AdminLeadsPage() {
             </p>
           )}
         </div>
-        {/* Right slot of the header: the "Exportar CSV" button (F10) goes here. */}
-        <div className="flex gap-2" />
+        <div className="flex gap-2">
+          <ExportCsvButton search={trimmedSearch || undefined} band={band} />
+        </div>
       </div>
 
       <LeadsFilters

@@ -233,7 +233,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd app && npm run typecheck && npm run build`
 
-### [ ] F10 — Dashboard + export CSV *(opcional)*
+### [x] F10 — Dashboard + export CSV *(opcional)*
 **Depende:** F09, B10 · **Arquivos:** `app/src/app/routes/admin/dashboard.tsx`, `app/src/components/admin/{stat-card,band-distribution-chart,leads-per-day-chart,export-csv-button}.tsx`, `app/src/app/routes/admin/leads.tsx`
 - Cards: total de leads, leads hoje, média de pontuação (se não houver no endpoint, omitir — não inventar campo).
 - Recharts: barras por faixa (cores iguais ao `band-badge`) e linha/área de leads por dia (30 dias). `ResponsiveContainer`, tooltip em pt-BR.
