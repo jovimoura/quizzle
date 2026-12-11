@@ -130,7 +130,7 @@ Não criar pastas fora dessa estrutura sem aprovação.
 ### 4.2 Regras do backend
 - **Env**: `api/utils/env.ts` define `export const envSchema = z.object({...})` e `export const env = parse(process.env)` (falha ao subir se inválido). Nenhum `process.env` fora desse arquivo (exceções: `drizzle.config.ts`, `db/migrate.ts`).
 - **Entrypoint (Vercel)**: a Vercel detecta o Fastify pelo primeiro arquivo `app.ts` → `index.ts` → `server.ts` na raiz de `api/`. Só `server.ts` pode existir na raiz (ele importa `fastify` e chama `listen`); `buildApp()` vive em `utils/app.ts`. `ADMIN_PASSWORD` é opcional na API (só o seed exige).
-- **Imports ESM**: a Vercel compila cada `.ts` e roda com Node ESM puro, que exige extensão. Todo import relativo termina em `.js` (`'../utils/env.js'`, `'../db/index.js'`); o `tsconfig` usa `NodeNext` e o `tsc` recusa import sem extensão.
+- **Imports ESM**: a Vercel compila cada `.ts` e roda com Node ESM puro, que exige extensão. Todo import relativo termina em `.js` (`'../utils/env.js'`, `'../db/index.js'`); o teste `api/tests/esm-imports.test.ts` falha se algum import relativo ficar sem extensão. Não troque o `tsconfig` para `NodeNext` (quebra os tipos do Drizzle no build da Vercel).
 - **Respostas HTTP** com helpers de `utils/http.ts` (`ok`, `created`, `badRequest`, `unauthorized`, `notFound`, `conflict`, `tooManyRequests`) no padrão do csp-kanban:
   ```ts
   const response = badRequest({ error: 'Dados inválidos.', issues: error.issues });
