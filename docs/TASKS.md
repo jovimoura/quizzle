@@ -198,7 +198,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 **Aceite:** dá para ir e voltar mudando respostas; refresh mantém posição e respostas.
 **Verificação:** `cd app && npm run typecheck && npm run build`
 
-### [ ] F06 — Formulário de captura (`/quiz/contato`)
+### [x] F06 — Formulário de captura (`/quiz/contato`)
 **Depende:** F05 · **Arquivos:** `app/src/app/routes/quiz-contact.tsx`, `app/src/components/quiz/lead-form.tsx`
 - Guard: se `!isComplete` → `<Navigate to="/quiz" replace />`.
 - RHF + `zodResolver(leadFormSchema)`, `mode: 'onTouched'`. Campos com `autoComplete` (`name`, `email`, `tel`), `inputMode` correto, máscara de telefone ao digitar, erros abaixo de cada campo.
