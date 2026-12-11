@@ -84,7 +84,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd api && npm run typecheck && npm test`
 
-### [ ] B05 — Schemas Zod de request + testes
+### [x] B05 — Schemas Zod de request + testes
 **Depende:** B04 · **Arquivos:** `api/schemas/lead.ts`, `api/schemas/auth.ts`, `api/schemas/admin.ts`, `api/tests/lead-schema.test.ts`
 - `lead.ts`: `createLeadSchema` (regra 2.4: name, email, phone usando `utils/phone.ts` com `.transform` para dígitos; `answers` array 1..50 de `{ questionId: uuid, optionId: uuid }`, sem `questionId` repetido via `.superRefine`). Exportar `CreateLeadInput`.
 - `auth.ts`: `signInSchema` `{ email, password min 1 }`.
