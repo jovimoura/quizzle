@@ -246,7 +246,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 ## Fechamento
 
-### [ ] Q01 — QA do fluxo completo (Opus)
+### [x] Q01 — QA do fluxo completo (Opus)
 - Subir api + app, rodar `db:migrate` + `db:seed`. No navegador (375px e desktop): landing → 10 perguntas (voltar e trocar) → form (testar erros) → resultado. Conferir no admin: login, busca, filtro, detalhe, CSV, dashboard, logout, acesso direto a `/admin/leads` sem token, `curl` em `/admin/leads` sem token → 401.
 - Abrir tarefas de correção `FIX-xx` aqui embaixo se necessário.
 
