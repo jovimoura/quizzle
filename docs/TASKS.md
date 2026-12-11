@@ -250,7 +250,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 - Subir api + app, rodar `db:migrate` + `db:seed`. No navegador (375px e desktop): landing → 10 perguntas (voltar e trocar) → form (testar erros) → resultado. Conferir no admin: login, busca, filtro, detalhe, CSV, dashboard, logout, acesso direto a `/admin/leads` sem token, `curl` em `/admin/leads` sem token → 401.
 - Abrir tarefas de correção `FIX-xx` aqui embaixo se necessário.
 
-### [ ] D01 — README raiz
+### [x] D01 — README raiz
 **Depende:** Q01 · **Arquivos:** `README.md`
 Seções: visão geral + prints/GIF (opcional) · stack · arquitetura (árvore de pastas resumida) · como rodar localmente (pré-requisitos, Neon, `.env`, migrate, seed, dev) · variáveis de ambiente (tabela) · credenciais do admin (as do `.env.example`) · endpoints da API · testes (`npm test`) · **decisões técnicas** (pontuação normalizada, snapshot das respostas, pesos não expostos, upsert por e-mail, rate limit, JWT em localStorage vs cookie httpOnly, SPA) · **o que faria com mais tempo** · URL do deploy (se houver). Em português.
 
