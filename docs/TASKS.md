@@ -93,7 +93,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd api && npm run typecheck && npm test`
 
-### [ ] B06 — `GET /quiz`
+### [x] B06 — `GET /quiz`
 **Depende:** B03 · **Arquivos:** `api/routes/quiz.ts`, `api/utils/serializers.ts`, `api/types/quiz.ts`, `api/app.ts`
 - Busca o quiz ativo (`is_active = true`, `slug = 'enem-diagnostico'`) com perguntas e opções ordenadas por `position` (`db.query.quizzes.findFirst({ with })`).
 - `serializePublicQuiz` remove `weight`. Tipos de resposta em `types/quiz.ts`. 404 se não existir.

@@ -1,6 +1,7 @@
 import cors from '@fastify/cors';
 import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
 import { healthRoutes } from './routes/health';
+import { quizRoutes } from './routes/quiz';
 import { env } from './utils/env';
 import { notFound } from './utils/http';
 
@@ -32,6 +33,7 @@ export function buildApp(): FastifyInstance {
   });
 
   app.register(healthRoutes);
+  app.register(quizRoutes);
 
   return app;
 }
