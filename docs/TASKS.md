@@ -57,7 +57,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 **Aceite:** `npm run dev` sobe; `GET /health` responde 200; env inválido derruba o processo com mensagem clara.
 **Verificação:** `cd api && npm run typecheck`
 
-### [ ] B02 — Schema do banco e cliente Drizzle
+### [x] B02 — Schema do banco e cliente Drizzle
 **Depende:** B01 · **Arquivos:** `api/db/index.ts`, `api/db/schema.ts`, `api/db/migrate.ts`, `api/drizzle.config.ts`, `api/drizzle/*` (gerado)
 - `schema.ts`: exatamente as tabelas, constraints, índices e o pgEnum `result_band` da seção 6 do CLAUDE.md, mais `relations()` (quiz→questions→options; lead→answers). Exportar tipos `AdminRow`, `QuizRow`, `QuestionRow`, `OptionRow`, `LeadRow`, `LeadAnswerRow` e `ResultBand`.
 - `index.ts`: `Pool` de `@neondatabase/serverless` + `drizzle(pool, { schema })` de `drizzle-orm/neon-serverless`; `export { db }` e `export * from './schema'`.
