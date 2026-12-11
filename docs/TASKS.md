@@ -111,7 +111,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 **Aceite:** 201 primeiro envio, 200 reenvio mesmo e-mail, 400 resposta faltando, 400 option de outra pergunta, 429 no 6º envio no minuto.
 **Verificação:** `cd api && npm run typecheck && npm test` + chamadas `curl` (Opus)
 
-### [ ] B08 — Autenticação admin
+### [x] B08 — Autenticação admin
 **Depende:** B05, B03 · **Arquivos:** `api/utils/jwt.ts`, `api/utils/auth-hook.ts`, `api/routes/auth.ts`, `api/utils/serializers.ts`, `api/app.ts`, `api/tests/auth.test.ts`
 - `jwt.ts`: `signAccessToken(adminId)` (`expiresIn: '8h'`), `verifyAccessToken(token): string | null`.
 - `auth-hook.ts`: `authenticate` preHandler (Bearer obrigatório → 401 `{ error: 'Não autenticado.' }`), seta `request.adminId` (module augmentation).

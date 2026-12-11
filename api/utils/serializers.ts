@@ -1,6 +1,21 @@
-import type { OptionRow, QuestionRow, QuizRow } from '../db/schema';
+import type { AdminRow, OptionRow, QuestionRow, QuizRow } from '../db/schema';
 import type { PublicOption, PublicQuestion, PublicQuiz } from '../types/quiz';
 import type { ResultBandResult } from './scoring';
+
+export type PublicAdmin = {
+  id: string;
+  name: string;
+  email: string;
+};
+
+// Builds the admin payload returned by auth routes. Explicit mapping: `passwordHash` never leaves the API.
+export function serializeAdmin(admin: Pick<AdminRow, 'id' | 'name' | 'email'>): PublicAdmin {
+  return {
+    id: admin.id,
+    name: admin.name,
+    email: admin.email,
+  };
+}
 
 export type PublicLeadResultAnswer = {
   questionId: string;

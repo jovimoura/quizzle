@@ -1,6 +1,7 @@
 import cors from '@fastify/cors';
 import rateLimit from '@fastify/rate-limit';
 import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
+import { authRoutes } from './routes/auth';
 import { healthRoutes } from './routes/health';
 import { leadRoutes } from './routes/leads';
 import { quizRoutes } from './routes/quiz';
@@ -39,6 +40,7 @@ export function buildApp(): FastifyInstance {
   app.register(healthRoutes);
   app.register(quizRoutes);
   app.register(leadRoutes);
+  app.register(authRoutes);
 
   return app;
 }
