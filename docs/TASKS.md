@@ -43,7 +43,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 ## Backend (`api/`)
 
-### [ ] B01 — Scaffold da API
+### [x] B01 — Scaffold da API
 **Depende:** T00 · **Arquivos:** `api/package.json`, `api/tsconfig.json`, `api/.env.example`, `api/.gitignore`, `api/server.ts`, `api/app.ts`, `api/utils/env.ts`, `api/utils/http.ts`, `api/types/http.ts`, `api/routes/health.ts`, `api/vitest.config.ts`
 - `package.json` `"type": "module"`, scripts: `dev` (`tsx watch server.ts`), `start` (`tsx server.ts`), `typecheck` (`tsc --noEmit`), `test` (`vitest run`), `db:generate` (`drizzle-kit generate`), `db:migrate` (`tsx db/migrate.ts`), `db:seed` (`tsx db/seed.ts`), `db:studio`.
 - Instalar deps da seção 3 do CLAUDE.md (backend). `tsconfig` igual ao csp-kanban: ES2022, `moduleResolution: bundler`, `strict`, `noUncheckedIndexedAccess`; `include` cobre `app.ts`, `server.ts`, `db`, `routes`, `schemas`, `types`, `utils`, `tests`, `drizzle.config.ts`.
