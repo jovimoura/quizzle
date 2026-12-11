@@ -1,6 +1,8 @@
 import cors from '@fastify/cors';
+import rateLimit from '@fastify/rate-limit';
 import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
 import { healthRoutes } from './routes/health';
+import { leadRoutes } from './routes/leads';
 import { quizRoutes } from './routes/quiz';
 import { env } from './utils/env';
 import { notFound } from './utils/http';
@@ -15,6 +17,8 @@ export function buildApp(): FastifyInstance {
     .filter((origin) => origin.length > 0);
 
   app.register(cors, { origin: origins });
+  // Opt-in per route (config.rateLimit). Must be registered before the routes that use it.
+  app.register(rateLimit, { global: false });
 
   app.setErrorHandler((error: FastifyError, request, reply) => {
     const statusCode = error.statusCode ?? 500;
@@ -34,6 +38,7 @@ export function buildApp(): FastifyInstance {
 
   app.register(healthRoutes);
   app.register(quizRoutes);
+  app.register(leadRoutes);
 
   return app;
 }

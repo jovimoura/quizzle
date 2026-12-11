@@ -102,7 +102,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 **Aceite:** resposta no formato da seção 5; nenhum campo `weight` no JSON.
 **Verificação:** `cd api && npm run typecheck` · `curl localhost:3333/quiz`
 
-### [ ] B07 — `POST /leads`
+### [x] B07 — `POST /leads`
 **Depende:** B05, B06 · **Arquivos:** `api/routes/leads.ts`, `api/utils/serializers.ts`, `api/app.ts`
 - Registrar `@fastify/rate-limit` com `global: false`; nesta rota `config.rateLimit = { max: 5, timeWindow: '1 minute' }`, resposta 429 `{ error: 'Muitas tentativas. Aguarde um minuto.' }`.
 - Fluxo: `safeParse` → 400 · carrega quiz ativo com opções (404) · confere que **todas** as perguntas foram respondidas exatamente uma vez e que cada opção pertence à pergunta (400 com mensagem clara) · `calculateScore` + `getBand` · **transação**: busca lead por `(quiz_id, email)`; se existe → update dados/score/band/`updated_at`, apaga e reinsere `lead_answers` (status 200); senão insere (201) · insere answers com snapshot.
