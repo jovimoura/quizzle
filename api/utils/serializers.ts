@@ -1,6 +1,6 @@
-import type { AdminRow, OptionRow, QuestionRow, QuizRow } from '../db/schema';
+import type { AdminRow, LeadAnswerRow, LeadRow, OptionRow, QuestionRow, QuizRow } from '../db/schema';
 import type { PublicOption, PublicQuestion, PublicQuiz } from '../types/quiz';
-import type { ResultBandResult } from './scoring';
+import { RESULT_BANDS, type ResultBandResult } from './scoring';
 
 export type PublicAdmin = {
   id: string;
@@ -89,6 +89,65 @@ export function serializeLeadResult(input: LeadResultInput): PublicLeadResult {
       questionId: answer.questionId,
       question: answer.question,
       option: answer.option,
+    })),
+  };
+}
+
+export type AdminLeadItem = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  score: number;
+  band: ResultBandResult['key'];
+  bandLabel: string;
+  createdAt: string;
+};
+
+export type AdminLeadAnswer = {
+  position: number;
+  question: string;
+  option: string;
+  weight: number;
+};
+
+export type AdminLeadDetail = AdminLeadItem & {
+  updatedAt: string;
+  answers: AdminLeadAnswer[];
+};
+
+function bandLabelOf(band: LeadRow['band']): string {
+  const definition = RESULT_BANDS.find((candidate) => candidate.key === band);
+  return definition?.label ?? band;
+}
+
+// Admin list item. Dates as ISO 8601. Phone is stored digits-only and returned as stored.
+export function serializeAdminLeadItem(lead: LeadRow): AdminLeadItem {
+  return {
+    id: lead.id,
+    name: lead.name,
+    email: lead.email,
+    phone: lead.phone,
+    score: lead.score,
+    band: lead.band,
+    bandLabel: bandLabelOf(lead.band),
+    createdAt: lead.createdAt.toISOString(),
+  };
+}
+
+// Admin detail: list item plus answers (weight included, admin-only). Caller passes answers already ordered by position.
+export function serializeAdminLeadDetail(
+  lead: LeadRow,
+  answers: Array<Pick<LeadAnswerRow, 'questionPosition' | 'questionText' | 'optionText' | 'weight'>>,
+): AdminLeadDetail {
+  return {
+    ...serializeAdminLeadItem(lead),
+    updatedAt: lead.updatedAt.toISOString(),
+    answers: answers.map((answer) => ({
+      position: answer.questionPosition,
+      question: answer.questionText,
+      option: answer.optionText,
+      weight: answer.weight,
     })),
   };
 }

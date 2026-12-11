@@ -120,7 +120,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd api && npm run typecheck && npm test`
 
-### [ ] B09 — Admin: listagem e detalhe de leads
+### [x] B09 — Admin: listagem e detalhe de leads
 **Depende:** B07, B08 · **Arquivos:** `api/routes/admin-leads.ts`, `api/utils/serializers.ts`, `api/app.ts`
 - Plugin `adminLeadsRoutes` registrado com `prefix: '/admin'` e `app.addHook('preHandler', authenticate)` no escopo do plugin.
 - `GET /admin/leads`: filtros `search` (ILIKE nome OU e-mail, escapar `%`/`_`), `band`, paginação, `count(*)` com os mesmos filtros, `orderBy(desc(createdAt))`. Função `buildLeadFilters(query)` reutilizável (B10 usa).
