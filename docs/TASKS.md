@@ -216,7 +216,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd app && npm run typecheck && npm run build`
 
-### [ ] F08 — Login e guard do admin
+### [x] F08 — Login e guard do admin
 **Depende:** F03 · **Arquivos:** `app/src/app/routes/admin/{login,layout}.tsx`, `app/src/components/admin/{admin-header,require-auth}.tsx`
 - Login: RHF + `signInFormSchema`, erro 401 inline ("E-mail ou senha inválidos."), loading. Se já autenticado → `/admin`.
 - `require-auth`: sem token → `/admin/login`; com token → `useMe` (loading em tela cheia; 401 → limpa e redireciona). Registrar `setUnauthorizedHandler` que navega para `/admin/login`.

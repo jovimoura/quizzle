@@ -1,5 +1,6 @@
 import { Link, createBrowserRouter } from "react-router"
 
+import { RequireAuth } from "@/components/admin/require-auth"
 import { buttonVariants } from "@/components/ui/button"
 import { AdminDashboardPage } from "@/app/routes/admin/dashboard"
 import { AdminLayout } from "@/app/routes/admin/layout"
@@ -34,7 +35,11 @@ export const router = createBrowserRouter([
       { path: "/admin/login", element: <AdminLoginPage /> },
       {
         path: "/admin",
-        element: <AdminLayout />,
+        element: (
+          <RequireAuth>
+            <AdminLayout />
+          </RequireAuth>
+        ),
         children: [
           { index: true, element: <AdminDashboardPage /> },
           { path: "leads", element: <AdminLeadsPage /> },
