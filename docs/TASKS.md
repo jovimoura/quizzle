@@ -179,7 +179,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd app && npm run typecheck`
 
-### [ ] F04 — Landing (`/`)
+### [x] F04 — Landing (`/`)
 **Depende:** F03 · **Arquivos:** `app/src/app/routes/home.tsx`, `app/src/components/layout/public-shell.tsx`, `app/src/index.css`
 - `public-shell`: container mobile-first (max-w-xl, padding seguro), fundo com gradiente sutil, header com marca "Quizzle".
 - Home: título do quiz (vindo de `useQuiz`; skeleton enquanto carrega), subtítulo curto ("10 perguntas · 2 minutos · resultado na hora"), CTA "Começar" grande → `/quiz`. Se existir progresso salvo, CTA "Continuar de onde parei" + "Recomeçar". Prefetch do quiz.
