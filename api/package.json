@@ -14,6 +14,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx db/migrate.ts",
     "db:seed": "tsx db/seed.ts",
+    "db:seed:reset": "tsx db/seed.ts --reset",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {

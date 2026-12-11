@@ -67,7 +67,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 **Aceite:** SQL da migration contém as 6 tabelas, o enum, os uniques e o CHECK de weight.
 **Verificação:** `cd api && npm run typecheck && ls drizzle`
 
-### [ ] B03 — Seed (quiz + admin)
+### [x] B03 — Seed (quiz + admin)
 **Depende:** B02 · **Arquivos:** `api/db/seed-data.ts`, `api/db/seed.ts`
 - `seed-data.ts`: `export const quizSeed = { slug: 'enem-diagnostico', title, description, questions: [{ text, options: [{ text, weight }] }] }` — conteúdo **literal** da seção 8 do CLAUDE.md, posições pela ordem do array (1-based).
 - `seed.ts`: idempotente conforme seção 6 (`--reset` apaga e recria perguntas do quiz); admin via `ADMIN_*` do `env` com `bcryptjs.hash(password, 10)` (upsert por e-mail). Logar o que foi criado/ignorado. `process.exit(0|1)`.
