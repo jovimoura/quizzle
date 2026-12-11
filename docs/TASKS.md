@@ -207,7 +207,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd app && npm run typecheck && npm run build`
 
-### [ ] F07 — Resultado (`/resultado`)
+### [x] F07 — Resultado (`/resultado`)
 **Depende:** F06 · **Arquivos:** `app/src/app/routes/result.tsx`, `app/src/components/quiz/{score-gauge,answers-summary}.tsx`
 - Sem resultado salvo → `<Navigate to="/" replace />`.
 - Pontuação com contador animado 0→score e medidor circular; badge da faixa com cor por faixa; mensagem.
