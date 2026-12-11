@@ -167,7 +167,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd app && npm run typecheck && npm test`
 
-### [ ] F03 — Hooks
+### [x] F03 — Hooks
 **Depende:** F02 · **Arquivos:** `app/src/hooks/{query-keys,use-quiz,use-quiz-flow,use-submit-lead,use-auth,use-admin-leads,use-admin-lead,use-dashboard,use-debounced-value}.ts`
 - `query-keys.ts`: `queryKeys.quiz`, `queryKeys.leads(params)`, `queryKeys.lead(id)`, `queryKeys.dashboard`, `queryKeys.me`.
 - `use-quiz`: `useQuery` com `staleTime: 5 min`.
