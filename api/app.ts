@@ -1,6 +1,7 @@
 import cors from '@fastify/cors';
 import rateLimit from '@fastify/rate-limit';
 import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
+import { adminDashboardRoutes } from './routes/admin-dashboard';
 import { adminLeadsRoutes } from './routes/admin-leads';
 import { authRoutes } from './routes/auth';
 import { healthRoutes } from './routes/health';
@@ -43,6 +44,7 @@ export function buildApp(): FastifyInstance {
   app.register(leadRoutes);
   app.register(authRoutes);
   app.register(adminLeadsRoutes, { prefix: '/admin' });
+  app.register(adminDashboardRoutes, { prefix: '/admin' });
 
   return app;
 }

@@ -26,4 +26,24 @@ describe('admin leads authentication', () => {
     expect(response.json()).toEqual({ error: 'Não autenticado.' });
     await app.close();
   });
+
+  it('responde 401 em GET /admin/leads/export.csv sem token', async () => {
+    const app = buildApp();
+
+    const response = await app.inject({ method: 'GET', url: '/admin/leads/export.csv' });
+
+    expect(response.statusCode).toBe(401);
+    expect(response.json()).toEqual({ error: 'Não autenticado.' });
+    await app.close();
+  });
+
+  it('responde 401 em GET /admin/dashboard sem token', async () => {
+    const app = buildApp();
+
+    const response = await app.inject({ method: 'GET', url: '/admin/dashboard' });
+
+    expect(response.statusCode).toBe(401);
+    expect(response.json()).toEqual({ error: 'Não autenticado.' });
+    await app.close();
+  });
 });

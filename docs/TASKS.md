@@ -130,7 +130,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 **Aceite:** sem token → 401 em ambas; formato da seção 5.
 **Verificação:** `cd api && npm run typecheck && npm test` + `curl` com token (Opus)
 
-### [ ] B10 — Admin: dashboard + export CSV *(opcional)*
+### [x] B10 — Admin: dashboard + export CSV *(opcional)*
 **Depende:** B09 · **Arquivos:** `api/routes/admin-dashboard.ts`, `api/routes/admin-leads.ts`, `api/utils/csv.ts`, `api/tests/csv.test.ts`, `api/app.ts`
 - `utils/csv.ts`: `toCsv(rows, columns)` com separador `;`, escape de aspas/quebras/`;`, BOM `﻿`, e neutralização de CSV injection (prefixar `'` em células que começam com `= + - @`).
 - `GET /admin/leads/export.csv` (mesmos filtros de `buildLeadFilters`, sem paginação, telefone formatado, data `dd/MM/yyyy HH:mm` America/Sao_Paulo). **Registrar antes de `/admin/leads/:id`.**
