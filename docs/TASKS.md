@@ -224,7 +224,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd app && npm run typecheck && npm run build`
 
-### [ ] F09 — Lista de leads + detalhe
+### [x] F09 — Lista de leads + detalhe
 **Depende:** F08, B09 (contrato) · **Arquivos:** `app/src/app/routes/admin/leads.tsx`, `app/src/components/admin/{leads-filters,leads-table,lead-card,lead-detail-sheet,band-badge,pagination}.tsx`
 - Filtros sincronizados com a URL (`useSearchParams`): busca com debounce 300ms, select de faixa ("Todas" + 4), reset de página ao filtrar.
 - Desktop (≥ md): tabela com nome, e-mail, telefone formatado, pontuação, faixa (badge), data/hora. Mobile: cards.
