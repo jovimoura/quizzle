@@ -1,6 +1,6 @@
 // Request schemas for public lead capture (POST /leads). See CLAUDE.md sections 2.4 and 5.
 import { z } from 'zod';
-import { isValidBrazilianPhone, normalizePhone } from '../utils/phone';
+import { isValidBrazilianPhone, normalizePhone } from '../utils/phone.js';
 
 const NAME_MIN_LENGTH = 3;
 const NAME_MAX_LENGTH = 120;

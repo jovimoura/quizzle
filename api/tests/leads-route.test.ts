@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildApp } from '../utils/app';
+import { buildApp } from '../utils/app.js';
 
 // These tests do not touch the database: validation (400) and the rate limit (429)
 // both run before the quiz is loaded.

@@ -1,10 +1,10 @@
 import { count, gte, sql } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
-import { db } from '../db/index';
-import { leads } from '../db/schema';
-import { authenticate } from '../utils/auth-hook';
-import { ok } from '../utils/http';
-import { RESULT_BANDS } from '../utils/scoring';
+import { db } from '../db/index.js';
+import { leads } from '../db/schema.js';
+import { authenticate } from '../utils/auth-hook.js';
+import { ok } from '../utils/http.js';
+import { RESULT_BANDS } from '../utils/scoring.js';
 
 const SAO_PAULO_TZ = 'America/Sao_Paulo';
 const DAYS_WINDOW = 30;

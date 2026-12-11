@@ -1,14 +1,14 @@
 import { asc, count, desc, eq } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
-import { db } from '../db/index';
-import { buildLeadFilters } from '../db/queries';
-import { leadAnswers, leads } from '../db/schema';
-import { exportLeadsQuerySchema, leadIdParamsSchema, listLeadsQuerySchema } from '../schemas/admin';
-import { authenticate } from '../utils/auth-hook';
-import { toCsv } from '../utils/csv';
-import { badRequest, notFound, ok } from '../utils/http';
-import { formatPhone } from '../utils/phone';
-import { serializeAdminLeadDetail, serializeAdminLeadItem } from '../utils/serializers';
+import { db } from '../db/index.js';
+import { buildLeadFilters } from '../db/queries.js';
+import { leadAnswers, leads } from '../db/schema.js';
+import { exportLeadsQuerySchema, leadIdParamsSchema, listLeadsQuerySchema } from '../schemas/admin.js';
+import { authenticate } from '../utils/auth-hook.js';
+import { toCsv } from '../utils/csv.js';
+import { badRequest, notFound, ok } from '../utils/http.js';
+import { formatPhone } from '../utils/phone.js';
+import { serializeAdminLeadDetail, serializeAdminLeadItem } from '../utils/serializers.js';
 
 const INVALID_LEAD_ID_MESSAGE = 'Identificador inválido.';
 const LEAD_NOT_FOUND_MESSAGE = 'Lead não encontrado.';

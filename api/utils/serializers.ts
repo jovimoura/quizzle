@@ -1,6 +1,6 @@
-import type { AdminRow, LeadAnswerRow, LeadRow, OptionRow, QuestionRow, QuizRow } from '../db/schema';
-import type { PublicOption, PublicQuestion, PublicQuiz } from '../types/quiz';
-import { RESULT_BANDS, type ResultBandResult } from './scoring';
+import type { AdminRow, LeadAnswerRow, LeadRow, OptionRow, QuestionRow, QuizRow } from '../db/schema.js';
+import type { PublicOption, PublicQuestion, PublicQuiz } from '../types/quiz.js';
+import { RESULT_BANDS, type ResultBandResult } from './scoring.js';
 
 export type PublicAdmin = {
   id: string;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createLeadSchema } from '../schemas/lead';
-import { exportLeadsQuerySchema, listLeadsQuerySchema } from '../schemas/admin';
-import { signInSchema } from '../schemas/auth';
+import { createLeadSchema } from '../schemas/lead.js';
+import { exportLeadsQuerySchema, listLeadsQuerySchema } from '../schemas/admin.js';
+import { signInSchema } from '../schemas/auth.js';
 
 const QUESTION_ID = '11111111-1111-4111-8111-111111111111';
 const OTHER_QUESTION_ID = '22222222-2222-4222-8222-222222222222';

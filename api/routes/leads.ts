@@ -1,12 +1,12 @@
 import type { FastifyInstance } from 'fastify';
 import { and, eq } from 'drizzle-orm';
-import { db } from '../db/index';
-import { findActiveQuiz } from '../db/queries';
-import { leadAnswers, leads } from '../db/schema';
-import { type CreateLeadInput, createLeadSchema } from '../schemas/lead';
-import { badRequest, created, notFound, ok } from '../utils/http';
-import { calculateScore, getBand, type ResultBandResult } from '../utils/scoring';
-import { serializeLeadResult } from '../utils/serializers';
+import { db } from '../db/index.js';
+import { findActiveQuiz } from '../db/queries.js';
+import { leadAnswers, leads } from '../db/schema.js';
+import { type CreateLeadInput, createLeadSchema } from '../schemas/lead.js';
+import { badRequest, created, notFound, ok } from '../utils/http.js';
+import { calculateScore, getBand, type ResultBandResult } from '../utils/scoring.js';
+import { serializeLeadResult } from '../utils/serializers.js';
 
 type QuizContent = NonNullable<Awaited<ReturnType<typeof findActiveQuiz>>>;
 type QuizQuestion = QuizContent['questions'][number];

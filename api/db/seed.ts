@@ -1,8 +1,8 @@
 import bcrypt from 'bcryptjs';
 import { eq } from 'drizzle-orm';
-import { env } from '../utils/env';
-import { admins, db, options, questions, quizzes } from './index';
-import { quizSeed } from './seed-data';
+import { env } from '../utils/env.js';
+import { admins, db, options, questions, quizzes } from './index.js';
+import { quizSeed } from './seed-data.js';
 
 const EXPECTED_MAX_SCORE = 100;
 const BCRYPT_ROUNDS = 10;

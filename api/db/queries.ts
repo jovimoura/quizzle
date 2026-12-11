@@ -1,8 +1,8 @@
 import { and, eq, ilike, or, type SQL } from 'drizzle-orm';
-import type { ResultBandKey } from '../utils/scoring';
-import { ACTIVE_QUIZ_SLUG } from '../types/quiz';
-import { db } from './index';
-import { leads } from './schema';
+import type { ResultBandKey } from '../utils/scoring.js';
+import { ACTIVE_QUIZ_SLUG } from '../types/quiz.js';
+import { db } from './index.js';
+import { leads } from './schema.js';
 
 export type LeadFilterQuery = {
   search?: string;

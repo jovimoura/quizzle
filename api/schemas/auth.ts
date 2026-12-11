@@ -1,6 +1,6 @@
 // Request schemas for admin authentication (POST /auth/signin). See CLAUDE.md sections 2.6 and 5.
 import { z } from 'zod';
-import { leadEmailSchema } from './lead';
+import { leadEmailSchema } from './lead.js';
 
 export const signInSchema = z.object({
   email: leadEmailSchema,

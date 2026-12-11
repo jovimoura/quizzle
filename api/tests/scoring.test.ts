@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RESULT_BANDS, calculateScore, getBand } from '../utils/scoring';
+import { RESULT_BANDS, calculateScore, getBand } from '../utils/scoring.js';
 
 const QUIZ_MAX_WEIGHTS = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10];
 

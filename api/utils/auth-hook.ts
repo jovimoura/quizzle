@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import { unauthorized } from './http';
-import { verifyAccessToken } from './jwt';
+import { unauthorized } from './http.js';
+import { verifyAccessToken } from './jwt.js';
 
 declare module 'fastify' {
   interface FastifyRequest {

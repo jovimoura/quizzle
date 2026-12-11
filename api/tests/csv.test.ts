@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toCsv, type CsvColumn } from '../utils/csv';
+import { toCsv, type CsvColumn } from '../utils/csv.js';
 
 type Row = { name: string; score: number };
 

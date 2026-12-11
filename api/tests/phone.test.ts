@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatPhone, isValidBrazilianPhone, normalizePhone } from '../utils/phone';
+import { formatPhone, isValidBrazilianPhone, normalizePhone } from '../utils/phone.js';
 
 describe('normalizePhone', () => {
   it('removes every non-digit character', () => {

@@ -1,13 +1,13 @@
 import bcrypt from 'bcryptjs';
 import { eq } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
-import { db } from '../db/index';
-import { admins } from '../db/schema';
-import { signInSchema } from '../schemas/auth';
-import { authenticate } from '../utils/auth-hook';
-import { badRequest, ok, unauthorized } from '../utils/http';
-import { signAccessToken } from '../utils/jwt';
-import { serializeAdmin } from '../utils/serializers';
+import { db } from '../db/index.js';
+import { admins } from '../db/schema.js';
+import { signInSchema } from '../schemas/auth.js';
+import { authenticate } from '../utils/auth-hook.js';
+import { badRequest, ok, unauthorized } from '../utils/http.js';
+import { signAccessToken } from '../utils/jwt.js';
+import { serializeAdmin } from '../utils/serializers.js';
 
 const INVALID_CREDENTIALS_MESSAGE = 'E-mail ou senha inválidos.';
 const TOO_MANY_REQUESTS_MESSAGE = 'Muitas tentativas. Aguarde um minuto.';

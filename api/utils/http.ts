@@ -1,4 +1,4 @@
-import type { HttpResponse } from '../types/http';
+import type { HttpResponse } from '../types/http.js';
 
 export function ok(body: Record<string, unknown>): HttpResponse {
   return { statusCode: 200, body };

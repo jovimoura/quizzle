@@ -1,6 +1,6 @@
 // Request schemas for admin routes (leads listing, detail and export). See CLAUDE.md sections 5 and 2.3.
 import { z } from 'zod';
-import { RESULT_BAND_KEYS } from '../utils/scoring';
+import { RESULT_BAND_KEYS } from '../utils/scoring.js';
 
 const SEARCH_MAX_LENGTH = 120;
 
