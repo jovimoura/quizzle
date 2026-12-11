@@ -156,7 +156,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 **Aceite:** `npm run dev` abre todas as rotas placeholder; `npm run build` passa.
 **Verificação:** `cd app && npm run typecheck && npm run build && npm run lint`
 
-### [ ] F02 — Contracts + services
+### [x] F02 — Contracts + services
 **Depende:** F01 · **Arquivos:** `app/src/contracts/{quiz,lead,auth,admin,common}.ts`, `app/src/services/{api-client,quiz.service,leads.service,auth.service,admin.service}.ts`, `app/src/lib/auth-storage.ts`, `app/src/lib/format.ts`, `app/src/contracts/lead.test.ts`
 - `contracts/`: schemas Zod de TODAS as respostas da seção 5 do CLAUDE.md (+ tipos inferidos), `RESULT_BANDS` (key + label, sem mensagem) para o filtro, `leadFormSchema` (regras 2.4, mensagens PT-BR) e `signInFormSchema`.
 - `api-client.ts`: conforme CLAUDE.md 4.3. Parse da resposta com o schema do contrato (`schema.parse`) — se o backend mudar o formato, falha explícita. Erro de rede → `ApiError(0, 'Não foi possível conectar. Verifique sua internet.')`. Exporta `setUnauthorizedHandler(fn)`.
