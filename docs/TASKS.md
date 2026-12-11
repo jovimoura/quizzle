@@ -143,7 +143,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 ## Frontend (`app/`)
 
-### [ ] F01 — Setup do frontend
+### [x] F01 — Setup do frontend
 **Depende:** T00 · **Arquivos:** `app/package.json`, `app/src/main.tsx`, `app/src/App.tsx` (remover), `app/src/assets/react.svg` (remover), `app/src/app/router.tsx`, `app/src/app/routes/*.tsx` (placeholders), `app/src/lib/env.ts`, `app/.env.example`, `app/vite.config.ts`, `app/src/components/ui/*`, `app/src/index.css`, `app/index.html`
 - Instalar: `react-router`, `@tanstack/react-query`, `react-hook-form`, `@hookform/resolvers`, `zod`, `sonner`, `motion`, `recharts`; dev: `vitest`.
 - shadcn (`npx shadcn@latest add`): `card input label badge progress radio-group sheet table select skeleton sonner separator dropdown-menu`.
