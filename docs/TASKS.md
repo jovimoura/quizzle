@@ -187,7 +187,7 @@ Ordem de prioridade se faltar tempo: tudo que não é *(opcional)* primeiro; B10
 
 **Verificação:** `cd app && npm run typecheck && npm run build`
 
-### [ ] F05 — Fluxo de perguntas (`/quiz`)
+### [x] F05 — Fluxo de perguntas (`/quiz`)
 **Depende:** F04 · **Arquivos:** `app/src/app/routes/quiz.tsx`, `app/src/components/quiz/{question-card,option-item,quiz-progress,quiz-nav}.tsx`
 - "Pergunta X de 10" + barra de progresso animada.
 - Alternativas como radiogroup acessível (teclado, foco visível, alvo ≥ 44px, estado selecionado claro). Ao escolher: marca e avança automaticamente após ~300ms (exceto se reduced motion → só marca).
